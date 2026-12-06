@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: rebalance-pseudobank
+  main:
+    banner-mode: off
+    log-startup-info: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: WARN
+    com.rebalance: INFO
+    org.springframework.boot.tomcat.TomcatWebServer: INFO
+  pattern:
+    console: "%d{HH:mm:ss,UTC} %-5level %logger{24} - %msg%n"
