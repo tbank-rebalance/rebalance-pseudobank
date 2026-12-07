@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: rebalance-pseudobank
+  mvc:
+    problemdetails:
+      enabled: true
   main:
     banner-mode: off
     log-startup-info: false
@@ -21,3 +24,12 @@ logging:
     org.springframework.boot.tomcat.TomcatWebServer: INFO
   pattern:
     console: "%d{HH:mm:ss,UTC} %-5level %logger{24} - %msg%n"
+
+pseudobank:
+  time-zone: ${PSEUDOBANK_TIME_ZONE:Europe/Saratov}
+  scenario: ${PSEUDOBANK_SCENARIO:NORMAL}
+
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml
+    disable-swagger-default-url: true
