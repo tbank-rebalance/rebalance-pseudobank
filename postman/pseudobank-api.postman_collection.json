@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "Псевдобанк Ребаланса",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8081"},
+    {"key": "accountId", "value": "acc-001"},
+    {"key": "month", "value": "2026-11"}
+  ],
+  "item": [
+    {
+      "name": "Список счетов",
+      "request": {"method": "GET", "url": "{{baseUrl}}/accounts"}
+    },
+    {
+      "name": "Операции счёта за месяц",
+      "request": {"method": "GET", "url": "{{baseUrl}}/accounts/{{accountId}}/transactions?month={{month}}"}
+    }
+  ]
+}
