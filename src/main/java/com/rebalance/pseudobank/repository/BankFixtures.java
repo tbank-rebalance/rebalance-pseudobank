@@ -26,18 +26,19 @@ final class BankFixtures {
 			new Account(PRIMARY_ACCOUNT, "owner-001", RUB),
 			new Account(SAVINGS_ACCOUNT, "owner-001", RUB),
 			new Account(OTHER_ACCOUNT, "owner-002", RUB));
-	static final List<Transaction> TRANSACTIONS = transactions();
+	static final List<Transaction> BASELINE = transactions(false);
+	static final List<Transaction> UPDATED = transactions(true);
 
 	private BankFixtures() {}
 
-	private static List<Transaction> transactions() {
+	private static List<Transaction> transactions(boolean updated) {
 		var start = OffsetDateTime.parse("2026-11-01T00:00:00+04:00");
 		var end = start.plusMonths(1);
 		var transactions = new ArrayList<Transaction>();
 		transactions.add(new Transaction(
 				"tx-001",
 				PRIMARY_ACCOUNT,
-				new BigDecimal("1250.50"),
+				new BigDecimal(updated ? "1300.50" : "1250.50"),
 				RUB,
 				start,
 				PURCHASE,
@@ -94,6 +95,12 @@ final class BankFixtures {
 					null,
 					null,
 					null));
+		}
+
+		if (updated) {
+			transactions.add(simple("tx-011", PRIMARY_ACCOUNT, start.plusDays(27), PURCHASE, "325.00"));
+			transactions.add(simple("tx-012", SAVINGS_ACCOUNT, start.plusDays(28), PURCHASE, "450.00"));
+			transactions.add(simple("tx-013", PRIMARY_ACCOUNT, start.plusDays(29), TOP_UP, "1000.00"));
 		}
 
 		transactions.sort(Comparator.comparing(Transaction::occurredAt).thenComparing(Transaction::id));

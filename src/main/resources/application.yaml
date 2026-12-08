@@ -28,6 +28,7 @@ logging:
 pseudobank:
   time-zone: ${PSEUDOBANK_TIME_ZONE:Europe/Saratov}
   scenario: ${PSEUDOBANK_SCENARIO:NORMAL}
+  dataset: ${PSEUDOBANK_DATASET:BASELINE}
 
 springdoc:
   swagger-ui:

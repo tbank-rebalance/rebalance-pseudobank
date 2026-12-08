@@ -52,7 +52,7 @@ class BankScenarioTests {
 	}
 
 	private static MockMvc mvcFor(Scenario scenario) {
-		var service = new BankService(new BankRepository(), "Europe/Saratov");
+		var service = new BankService(new BankRepository(BankRepository.Dataset.BASELINE), "Europe/Saratov");
 		return MockMvcBuilders.standaloneSetup(new BankController(service, scenario))
 				.build();
 	}
